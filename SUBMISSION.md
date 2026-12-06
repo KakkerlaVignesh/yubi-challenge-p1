@@ -1,7 +1,7 @@
 # High-Precision Bond Pricing Engine
 
 - **Candidate Name**: Kakkerla Vignesh
-- **Institution | Roll Number**: [Institution | Roll Number]
+- **Institution | Roll Number**: [Vellore Institute of Technology| 23BCT0017]
 - **Repo URL**: https://github.com/KakkerlaVignesh/yubi-challenge-p1
 - **Commit Hash**: `<COMMIT_SHA>`
 
