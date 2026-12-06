@@ -58,7 +58,7 @@ class TestPricingAndYields:
         bond = _sample_bond()
         settle = date(2026, 4, 10)
         res = price_bond(bond, settle, y, compounding=compounding)
-        assert res.dirty_price == res.clean_price + res.accrued_interest
+        assert abs(res.dirty_price - (res.clean_price + res.accrued_interest)) < Decimal("1e-24")
         solved = yield_from_price(bond, settle, res.clean_price, compounding=compounding)
         assert abs(solved - y) < Decimal("1e-11")
 

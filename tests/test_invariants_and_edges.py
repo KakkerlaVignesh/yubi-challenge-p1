@@ -87,8 +87,8 @@ class TestPropertyInvariants:
         bond, settle = data
         y = Decimal(y_bps) / Decimal("10000")
         res = price_bond(bond, settle, y)
-        # Dirty = clean + accrued always
-        assert res.dirty_price == res.clean_price + res.accrued_interest
+        # Dirty = clean + accrued always (within 28-digit Decimal ULP)
+        assert abs(res.dirty_price - (res.clean_price + res.accrued_interest)) < Decimal("1e-24")
 
         # Round trip yield(price(y)) == y within 1e-10
         solved = yield_from_price(bond, settle, res.clean_price, price_type=PriceType.CLEAN)

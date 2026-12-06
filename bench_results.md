@@ -10,14 +10,14 @@
 ## Single-Bond Exact Decimal Latency
 | Operation | p50 (ms) | p95 (ms) | p99 (ms) |
 |---|---:|---:|---:|
-| `price_bond` | 0.9871 | 1.2867 | 1.6171 |
-| `yield_from_price` | 3.0740 | 3.9304 | 4.7483 |
+| `price_bond` | 0.8212 | 1.0160 | 1.2562 |
+| `yield_from_price` | 2.5761 | 3.1090 | 3.5665 |
 
 ## Vectorized NumPy Batch Throughput
 | Metric | Value |
 |---|---:|
-| Schedule & Matrix Prep (s) | 0.5021 |
-| Vectorized N x M Pricing (s) | 0.024346 |
-| Vectorized Throughput (valuations/sec) | 821,483 |
-| End-to-End Throughput (bonds/sec) | 3,799 |
-| End-to-End Throughput (valuations/sec) | 37,993 |
+| Schedule & Matrix Prep (s) | 0.4217 |
+| Vectorized N x M Pricing (s) | 0.017637 |
+| Vectorized Throughput (valuations/sec) | 1,133,948 |
+| End-to-End Throughput (bonds/sec) | 4,553 |
+| End-to-End Throughput (valuations/sec) | 45,526 |
