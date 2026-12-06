@@ -1,0 +1,105 @@
+[
+  {
+    "bond_id": "IN-GSEC-2034",
+    "bond_type": "FIXED",
+    "face_value": "100",
+    "coupon_rate": "0.0718",
+    "frequency": 2,
+    "day_count": "ACT/ACT_ICMA",
+    "business_day_convention": "MODIFIED_FOLLOWING",
+    "calendar": "NSE_RBI",
+    "issue_date": "2024-06-15",
+    "maturity_date": "2034-06-15",
+    "settlement_lag": 1,
+    "record_date_days": 15,
+    "yield": "0.0705"
+  },
+  {
+    "bond_id": "YUBI-NCD-2030",
+    "bond_type": "FIXED",
+    "face_value": "100",
+    "coupon_rate": "0.0850",
+    "frequency": 2,
+    "day_count": "ACT/365F",
+    "business_day_convention": "MODIFIED_FOLLOWING",
+    "calendar": "NSE_RBI",
+    "issue_date": "2025-03-15",
+    "maturity_date": "2030-03-15",
+    "settlement_lag": 1,
+    "record_date_days": 15,
+    "yield": "0.0835"
+  },
+  {
+    "bond_id": "ZCB-INFRA-2029",
+    "bond_type": "ZERO_COUPON",
+    "face_value": "100",
+    "coupon_rate": "0",
+    "frequency": 0,
+    "day_count": "ACT/365F",
+    "business_day_convention": "FOLLOWING",
+    "calendar": "NSE_RBI",
+    "issue_date": "2024-01-15",
+    "maturity_date": "2029-01-15",
+    "settlement_lag": 1,
+    "record_date_days": 0,
+    "yield": "0.0790"
+  },
+  {
+    "bond_id": "STEP-NBFC-2031",
+    "bond_type": "STEP_UP",
+    "face_value": "100",
+    "coupon_rate": "0.0750",
+    "frequency": 1,
+    "day_count": "ACT/365F",
+    "business_day_convention": "MODIFIED_FOLLOWING",
+    "calendar": "NSE_RBI",
+    "issue_date": "2025-04-01",
+    "maturity_date": "2031-04-01",
+    "settlement_lag": 1,
+    "record_date_days": 15,
+    "step_up_schedule": [
+      {"effective_date": "2027-04-01", "coupon_rate": "0.0825"},
+      {"effective_date": "2029-04-01", "coupon_rate": "0.0900"}
+    ],
+    "yield": "0.0840"
+  },
+  {
+    "bond_id": "AMORT-ROAD-2030",
+    "bond_type": "AMORTIZING",
+    "face_value": "100",
+    "coupon_rate": "0.0880",
+    "frequency": 2,
+    "day_count": "30/360_US",
+    "business_day_convention": "MODIFIED_FOLLOWING",
+    "calendar": "NSE_RBI",
+    "issue_date": "2025-06-15",
+    "maturity_date": "2030-06-15",
+    "settlement_lag": 1,
+    "record_date_days": 15,
+    "amortization_schedule": [
+      {"payment_date": "2028-06-15", "principal_amount": "25"},
+      {"payment_date": "2029-06-15", "principal_amount": "25"},
+      {"payment_date": "2030-06-15", "principal_amount": "50"}
+    ],
+    "yield": "0.0860"
+  },
+  {
+    "bond_id": "CALL-TIER2-2033",
+    "bond_type": "CALLABLE",
+    "face_value": "100",
+    "coupon_rate": "0.0920",
+    "frequency": 2,
+    "day_count": "ACT/ACT_ICMA",
+    "business_day_convention": "MODIFIED_FOLLOWING",
+    "calendar": "NSE_RBI",
+    "issue_date": "2024-09-15",
+    "maturity_date": "2033-09-15",
+    "settlement_lag": 1,
+    "record_date_days": 15,
+    "call_schedule": [
+      {"exercise_date": "2029-09-15", "price": "101.00"},
+      {"exercise_date": "2031-09-15", "price": "100.00"}
+    ],
+    "yield": "0.0875"
+  }
+]
