@@ -16,7 +16,7 @@ from enum import Enum
 
 from yubi_bonds.calendars import HolidayCalendar
 from yubi_bonds.cashflows import AccruedInterestResult, CashFlow, get_settlement_cashflows
-from yubi_bonds.daycount import year_fraction
+from yubi_bonds.daycount import DayCountConvention, build_icma_notional_periods, year_fraction
 from yubi_bonds.exceptions import InvalidConventionError, NoSolutionError
 from yubi_bonds.instruments import Bond
 from yubi_bonds.schedule import Frequency
@@ -78,6 +78,31 @@ def resolve_compounding_frequency(bond: Bond, compounding_frequency: int | None 
     return int(bond.frequency)
 
 
+def _span_year_fraction(
+    bond: Bond,
+    start: date,
+    end: date,
+    freq: int,
+) -> Decimal:
+    """Compute year fraction for a span (used for zero-coupon and off-cycle principal flows)."""
+    if bond.day_count == DayCountConvention.ACT_ACT_ICMA:
+        notional = build_icma_notional_periods(
+            start, end, freq, stub_position="first", eom=bond.eom
+        )
+        return year_fraction(
+            start,
+            end,
+            bond.day_count,
+            ref_start=start,
+            ref_end=end,
+            frequency=freq,
+            termination_date=bond.maturity_date,
+            eom=bond.eom,
+            notional_periods=notional,
+        )
+    return year_fraction(start, end, bond.day_count, termination_date=bond.maturity_date)
+
+
 def _first_period_w(
     bond: Bond,
     settlement_date: date,
@@ -86,12 +111,7 @@ def _first_period_w(
 ) -> Decimal:
     """Compute fractional first-period exponent w in coupon-period units."""
     if bond.frequency == Frequency.ZERO:
-        t_yr = year_fraction(
-            settlement_date,
-            bond.maturity_date,
-            bond.day_count,
-            termination_date=bond.maturity_date,
-        )
+        t_yr = _span_year_fraction(bond, settlement_date, bond.maturity_date, freq)
         return Decimal(freq) * t_yr
     current = accrued_res.current_period
     if current is None:
@@ -156,21 +176,11 @@ def compute_flow_times(
     timed: list[tuple[CashFlow, Decimal, Decimal]] = []
     for cf in flows:
         if cf.coupon_amount == 0 and cf.accrual_end < cf.payment_date and cf.period_index not in period_time_map:
-            t_yr = year_fraction(
-                settlement_date,
-                cf.payment_date,
-                bond.day_count,
-                termination_date=bond.maturity_date,
-            )
+            t_yr = _span_year_fraction(bond, settlement_date, cf.payment_date, freq)
             t_per = freq_dec * t_yr
         elif cf.coupon_amount == 0 and cf.accrual_fraction == 0:
             # Off-cycle amortization flow
-            t_yr = year_fraction(
-                settlement_date,
-                cf.accrual_end,
-                bond.day_count,
-                termination_date=bond.maturity_date,
-            )
+            t_yr = _span_year_fraction(bond, settlement_date, cf.accrual_end, freq)
             t_per = freq_dec * t_yr
         else:
             t_per = period_time_map[cf.period_index]
